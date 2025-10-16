@@ -1,0 +1,112 @@
+export SETUPTOOLS_USE_DISTUTILS=stdlib
+
+
+# 直接调用特定版本
+gcc-9 --version
+g++-9 --version
+
+# 临时设置环境变量
+export CC=gcc-9
+export CXX=g++-9
+
+
+这个错误是由于CUDA编译器在编译过程中遇到了Linux系统头文件/usr/include/linux/types.h中的__s128类型定义问题。这是一个常见的环境兼容性问题。以下是几种解决方案：
+#在编译前设置环境变量，限制CUDA编译器的系统头文件搜索路径：
+export CUDA_HOME=/usr/local/cuda-11.1
+export CUDACXX=/usr/local/cuda-11.1/bin/nvcc
+export CPATH=/usr/local/cuda-11.1/include:$CONDA_PREFIX/include
+
+# 然后重新编译
+python setup.py install --blas_include_dirs=${CONDA_PREFIX}/include --blas=openblas
+
+
+
+
+
+
+ 清除之前的构建
+cd ~/MinkowskiEngine
+rm -rf build/
+
+# 设置环境变量
+export CUDA_HOME=/usr/local/cuda-11.1
+export CUDACXX=/usr/local/cuda-11.1/bin/nvcc
+export TORCH_CUDA_ARCH_LIST="8.6"  # 根据你的GPU架构设置
+
+# 限制系统头文件路径
+export CPATH=/usr/local/cuda-11.1/include:$CONDA_PREFIX/include
+export CPLUS_INCLUDE_PATH=/usr/local/cuda-11.1/include:$CONDA_PREFIX/include
+
+# 重新安装
+python setup.py install --blas_include_dirs=${CONDA_PREFIX}/include --blas=openblas
+
+
+
+
+
+
+
+cd ~/MinkowskiEngine
+cat > fix_cuda_headers.sh << 'EOF'
+#!/bin/bash
+
+# 清除之前的构建
+rm -rf build/
+rm -rf MinkowskiEngine.egg-info/
+
+# 设置CUDA环境
+export CUDA_HOME=/usr/local/cuda-11.1
+export PATH=/usr/local/cuda-11.1/bin:$PATH
+export LD_LIBRARY_PATH=/usr/local/cuda-11.1/lib64:$LD_LIBRARY_PATH
+
+# 关键：设置正确的包含路径，排除有问题的系统头文件
+export CPATH=/usr/local/cuda-11.1/include:$CONDA_PREFIX/include
+export CPLUS_INCLUDE_PATH=/usr/local/cuda-11.1/include:$CONDA_PREFIX/include
+
+# 设置PyTorch和CUDA相关环境
+export TORCH_CUDA_ARCH_LIST="8.6"
+export MAX_JOBS=8
+export FORCE_CUDA=1
+
+# 使用更简单的编译命令
+python setup.py install --blas=openblas --force_cuda
+EOF
+
+chmod +x fix_cuda_headers.sh
+./fix_cuda_headers.sh
+
+
+
+
+
+pip install bounded-pool-executor==0.0.3 flake8==4.0.1 imagecodecs==2020.2.18 imageio==2.8.0 importlib-metadata==4.2.0 joblib==1.1.0 kiwisolver==1.2.0 mccabe==0.6.1 minkowskiengine==0.5.4 networkx==2.4 opencv-python==4.5.5.62 pillow==7.0.0 plyfile==0.7.2 pqdm==0.2.0 protobuf==3.11.3 pycodestyle==2.8.0 pyflakes==2.4.0 python-dateutil==2.8.1 pywavelets==1.1.1 pyyaml==6.0 scikit-learn==1.0.2 scipy==1.4.1 
+
+
+
+
+
+
+
+
+
+# 1. 确保所有编译器链接正确
+cd $CONDA_PREFIX/bin
+ln -sf /usr/bin/gcc-9 x86_64-conda_cos6-linux-gnu-gcc
+ln -sf /usr/bin/g++-9 x86_64-conda_cos6-linux-gnu-g++
+ln -sf /usr/bin/gcc-9 gcc
+ln -sf /usr/bin/g++-9 g++
+
+# 2. 设置环境变量
+export CC=/usr/bin/gcc-9
+export CXX=/usr/bin/g++-9
+export CUDAHOSTCXX=/usr/bin/g++-9
+
+# 3. 验证
+echo "Checking compilers:"
+x86_64-conda_cos6-linux-gnu-gcc --version
+x86_64-conda_cos6-linux-gnu-g++ --version
+
+# 4. 清理并重新编译
+cd ~/MinkowskiEngine
+rm -rf build/
+python setup.py install --blas_include_dirs=${CONDA_PREFIX}/include --blas=openblas
