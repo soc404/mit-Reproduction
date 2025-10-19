@@ -1,0 +1,29 @@
+torch.__version__:1.13.1+cu117
+torch.version.cuda:11.7
+torch.backends.cudnn.version:8500
+torch.backends.cudnn.enabled:True
+[*] Starting shared memory init ...
+Data type: <class 'tuple'>
+Number of elements: 4
+Data structure: (array([[-1.7136993 , -3.4217157 , -0.6322682 ],
+       [-1.7071681 , -3.4241443 , -0.63935566],
+       [-1.7154319 , -3.415583  , -0.6377638 ],
+       ...,
+       [ 2.5564399 ,  4.321208  , -0.7088605 ],
+       [ 2.4705276 ,  3.7148988 , -0.7424704 ],
+       [ 2.4645143 ,  3.6913917 , -0.7430342 ]], dtype=float32), array([[-0.7254902 , -0.7411765 , -0.7019608 ],
+       [-0.73333335, -0.7490196 , -0.69411767],
+       [-0.6862745 , -0.7254902 , -0.6627451 ],
+       ...,
+       [-0.67058825, -0.7411765 , -0.81960785],
+       [-0.25490195, -0.41960782, -0.6627451 ],
+       [-0.25490195, -0.4588235 , -0.6627451 ]], dtype=float32), array([14., 14., 14., ...,  1.,  1.,  1.]), array([  23.,   23.,   23., ..., -100., -100., -100.]))
+[*] /home/zbq/data/ScanNet (val) loading done (312)! 
+Traceback (most recent call last):
+  File "Exp/scannet/iccv_mink18_interlace/test.py", line 357, in <module>
+    main()
+  File "Exp/scannet/iccv_mink18_interlace/test.py", line 103, in main
+    memCacheInit=True, eval_all=True, identifier=6797, val_benchmark=args.val_benchmark)
+  File "/home/zbq/mit/second_stage_model/dataset/scanNetCross.py", line 105, in __init__
+    scene_2d_path = os.path.join(self.data_root, '2D', scene_name, 'label')
+AttributeError: 'ScanNetCross' object has no attribute 'data_root'

@@ -93,6 +93,33 @@ class ScanNetCross(ScanNet3D):
         self.val_benchmark = val_benchmark
         if self.val_benchmark:
             self.offset = 0
+        
+        # Prepare for 2D
+        # 修改这部分代码
+        import os
+        self.data2D_paths = []
+        for x in self.data_paths:
+            # 提取场景名，如 scene0011_00
+            scene_name = os.path.basename(x).replace('.pth', '')
+            # 构建正确的2D数据路径
+            # 从当前pth文件路径推断2D数据路径
+            # pth路径: /home/zbq/data/ScanNet/val/scene0011_00.pth
+            # 2D路径: /home/zbq/data/ScanNet/2D/scene0011_00/label/
+            
+            pth_dir = os.path.dirname(x)  # /home/zbq/data/ScanNet/val
+            parent_dir = os.path.dirname(pth_dir)  # /home/zbq/data/ScanNet
+            scene_name = os.path.basename(x).replace('.pth', '')  # scene0011_00
+
+            scene_2d_path = os.path.join(parent_dir, '2D', scene_name, 'label')
+            
+            ps = glob(join(scene_2d_path, '*.png'))
+            assert len(ps) >= self.VIEW_NUM, '[!] %s has only %d frames, less than expected %d samples' % (
+                x, len(ps), self.VIEW_NUM)
+            ps.sort(key=lambda x: int(x.split('/')[-1].split('.')[0]))
+            if val_benchmark:
+                ps = ps[::5]
+            self.data2D_paths.append(ps)
+        '''
         # Prepare for 2D
         self.data2D_paths = []
         for x in self.data_paths:
@@ -103,7 +130,7 @@ class ScanNetCross(ScanNet3D):
             if val_benchmark:
                 ps = ps[::5]
             self.data2D_paths.append(ps)
-
+        '''
         self.remapper = np.ones(256) * 255
         for i, x in enumerate([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 24, 28, 33, 34, 36, 39]):
             self.remapper[x] = i

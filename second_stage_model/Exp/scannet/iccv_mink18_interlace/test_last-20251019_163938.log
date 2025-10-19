@@ -1,0 +1,27 @@
+1
+Sun Oct 19 16:39:38 2025       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 550.163.01             Driver Version: 550.163.01     CUDA Version: 12.4     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3090        Off |   00000000:03:00.0  On |                  N/A |
+| 30%   44C    P8             27W /  350W |     343MiB /  24576MiB |      5%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI        PID   Type   Process name                              GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A      2326      G   /usr/lib/xorg/Xorg                            165MiB |
+|    0   N/A  N/A      2548      G   /usr/bin/gnome-shell                           30MiB |
+|    0   N/A  N/A      3394      G   ...94,262144 --variations-seed-version         33MiB |
+|    0   N/A  N/A     15868      G   /usr/bin/gnome-system-monitor                  16MiB |
+|    0   N/A  N/A     35708      G   /usr/share/code/code                           61MiB |
+|    0   N/A  N/A     36698      G   /usr/bin/nautilus                              16MiB |
++-----------------------------------------------------------------------------------------+
+/home/zbq/anaconda3/envs/mit/bin/pip

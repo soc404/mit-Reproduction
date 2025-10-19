@@ -117,6 +117,7 @@ class ScanNet3D(data.Dataset):
             print(f"Number of elements: {len(test_data) if hasattr(test_data, '__len__') else 'N/A'}")
             print(f"Data structure: {test_data}")
             # 使用_忽略第四个值
+            #元素0: 点云坐标 元素1: 点云颜色 元素2: 语义标签 -100表示无效 元素3: 实例标签 -100表示无效
             for i, (locs, feats, labels, _) in enumerate(torch.utils.data.DataLoader(
             #for i, (locs, feats, labels) in enumerate(torch.utils.data.DataLoader(
                     self.data_paths, collate_fn=lambda x: torch.load(x[0]),

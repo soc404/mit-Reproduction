@@ -16,6 +16,21 @@ N_CLASSES = len(CLASS_LABELS)
 def confusion_matrix(pred_ids, gt_ids):
     assert pred_ids.shape == gt_ids.shape, (pred_ids.shape, gt_ids.shape)
     idxs = gt_ids != UNKNOWN_ID
+    '''
+    # 调试：检查标签范围
+    print(f"Prediction range: [{np.min(pred_ids)}, {np.max(pred_ids)}]")
+    print(f"Ground truth range: [{np.min(gt_ids)}, {np.max(gt_ids)}]")
+    
+    # 检查无效标签
+    invalid_pred = ((pred_ids < 0) | (pred_ids >= 20)) & idxs
+    invalid_gt = ((gt_ids < 0) | (gt_ids >= 20)) & idxs
+    
+    if np.any(invalid_pred):
+        print(f"Found {np.sum(invalid_pred)} invalid predictions: {np.unique(pred_ids[invalid_pred])}")
+    
+    if np.any(invalid_gt):
+        print(f"Found {np.sum(invalid_gt)} invalid ground truths: {np.unique(gt_ids[invalid_gt])}") 
+    '''
     return np.bincount(pred_ids[idxs] * 20 + gt_ids[idxs], minlength=400).reshape((20, 20)).astype(np.ulonglong)
 
 

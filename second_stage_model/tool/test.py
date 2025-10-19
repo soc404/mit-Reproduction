@@ -170,7 +170,7 @@ def main_worker(gpu, ngpus_per_node, argss):
                                                  sampler=val_sampler)
     elif args.data_name == 'scannet_cross':
         from dataset.scanNetCross import ScanNetCross, collation_fn_eval_all
-        val_data = ScanNetCro127ss(dataPathPrefix=args.data_root, voxelSize=args.voxelSize, split='val', aug=False,
+        val_data = ScanNetCross(dataPathPrefix=args.data_root, voxelSize=args.voxelSize, split='val', aug=False,
                                 memCacheInit=True, eval_all=True, identifier=6797, val_benchmark=args.val_benchmark)
         val_sampler = None
         val_loader = torch.utils.data.DataLoader(val_data, batch_size=args.test_batch_size,
