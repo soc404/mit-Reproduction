@@ -110,12 +110,13 @@ class ScanNet3D(data.Dataset):
 
         if memCacheInit and (not exists("/dev/shm/wbhu_scannet_3d_%s_%06d_locs_%08d" % (split, identifier, 0))):
             print('[*] Starting shared memory init ...')
-
+            '''
             # 先测试一个样本看看实际结构
             test_data = torch.load(self.data_paths[0])
             print(f"Data type: {type(test_data)}")
             print(f"Number of elements: {len(test_data) if hasattr(test_data, '__len__') else 'N/A'}")
             print(f"Data structure: {test_data}")
+            '''
             # 使用_忽略第四个值
             #元素0: 点云坐标 元素1: 点云颜色 元素2: 语义标签 -100表示无效 元素3: 实例标签 -100表示无效
             for i, (locs, feats, labels, _) in enumerate(torch.utils.data.DataLoader(

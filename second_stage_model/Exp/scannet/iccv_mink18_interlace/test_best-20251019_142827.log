@@ -1,274 +1,0 @@
-torch.__version__:1.13.1+cu117
-torch.version.cuda:11.7
-torch.backends.cudnn.version:8500
-torch.backends.cudnn.enabled:True
-[*] Starting shared memory init ...
-Data type: <class 'tuple'>
-Number of elements: 4
-Data structure: (array([[-1.7136993 , -3.4217157 , -0.6322682 ],
-       [-1.7071681 , -3.4241443 , -0.63935566],
-       [-1.7154319 , -3.415583  , -0.6377638 ],
-       ...,
-       [ 2.5564399 ,  4.321208  , -0.7088605 ],
-       [ 2.4705276 ,  3.7148988 , -0.7424704 ],
-       [ 2.4645143 ,  3.6913917 , -0.7430342 ]], dtype=float32), array([[-0.7254902 , -0.7411765 , -0.7019608 ],
-       [-0.73333335, -0.7490196 , -0.69411767],
-       [-0.6862745 , -0.7254902 , -0.6627451 ],
-       ...,
-       [-0.67058825, -0.7411765 , -0.81960785],
-       [-0.25490195, -0.41960782, -0.6627451 ],
-       [-0.25490195, -0.4588235 , -0.6627451 ]], dtype=float32), array([14., 14., 14., ...,  1.,  1.,  1.]), array([  23.,   23.,   23., ..., -100., -100., -100.]))
-[*] /home/zbq/data/ScanNet (val) loading done (312)! 
-[2025-10-19 14:28:30,376 INFO test.py line 127 15227] arch: mink_18A
-arch_3d: MinkUNet34C
-aug: True
-base_lr: 0.01
-batch_size: 16
-batch_size_val: 8
-classes: 20
-data_name: scannet_3d_mink
-data_root: /home/zbq/data/ScanNet
-dist_backend: nccl
-dist_url: tcp://127.0.0.1:6787
-distributed: False
-epochs: 200
-eval_freq: 1
-evaluate: True
-ignore_label: 255
-layers_2d: 34
-loop: 5
-manual_seed: 1463
-model_path: Exp/scannet/iccv_mink18_interlace/model/model_best.pth.tar
-momentum: 0.9
-multiprocessing_distributed: False
-ngpus_per_node: 1
-power: 0.9
-print_freq: 50
-rank: 0
-resume: None
-save_folder: Exp/scannet/iccv_mink18_interlace/result/best
-save_freq: 1
-save_path: None
-split: val
-start_epoch: 0
-sync_bn: False
-sync_bn_2d: False
-test_batch_size: 8
-test_gpu: [0]
-test_repeats: 7
-test_workers: 0
-train_gpu: [0]
-use_apex: False
-val_benchmark: True
-viewNum: 3
-voxelSize: 0.02
-weight: None
-weight_2d: 0.1
-weight_decay: 0.0001
-workers: 8
-world_size: 1
-[2025-10-19 14:28:30,376 INFO test.py line 128 15227] => creating model ...
-[2025-10-19 14:28:30,376 INFO test.py line 129 15227] Classes: 20
-[2025-10-19 14:28:30,376 INFO test.py line 130 15227] MinkUNet18A(
-  (conv0p1s1): MinkowskiConvolution(in=3, out=32, kernel_size=[5, 5, 5], stride=[1, 1, 1], dilation=[1, 1, 1])
-  (bn0): MinkowskiBatchNorm(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-  (conv1p1s2): MinkowskiConvolution(in=32, out=32, kernel_size=[2, 2, 2], stride=[2, 2, 2], dilation=[1, 1, 1])
-  (bn1): MinkowskiBatchNorm(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-  (block1): Sequential(
-    (0): BasicBlock(
-      (conv1): MinkowskiConvolution(in=32, out=32, kernel_size=[3, 3, 3], stride=[1, 1, 1], dilation=[1, 1, 1])
-      (norm1): MinkowskiBatchNorm(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      (conv2): MinkowskiConvolution(in=32, out=32, kernel_size=[3, 3, 3], stride=[1, 1, 1], dilation=[1, 1, 1])
-      (norm2): MinkowskiBatchNorm(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      (relu): MinkowskiReLU()
-    )
-    (1): BasicBlock(
-      (conv1): MinkowskiConvolution(in=32, out=32, kernel_size=[3, 3, 3], stride=[1, 1, 1], dilation=[1, 1, 1])
-      (norm1): MinkowskiBatchNorm(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      (conv2): MinkowskiConvolution(in=32, out=32, kernel_size=[3, 3, 3], stride=[1, 1, 1], dilation=[1, 1, 1])
-      (norm2): MinkowskiBatchNorm(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      (relu): MinkowskiReLU()
-    )
-  )
-  (conv2p2s2): MinkowskiConvolution(in=32, out=32, kernel_size=[2, 2, 2], stride=[2, 2, 2], dilation=[1, 1, 1])
-  (bn2): MinkowskiBatchNorm(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-  (block2): Sequential(
-    (0): BasicBlock(
-      (conv1): MinkowskiConvolution(in=32, out=64, kernel_size=[3, 3, 3], stride=[1, 1, 1], dilation=[1, 1, 1])
-      (norm1): MinkowskiBatchNorm(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      (conv2): MinkowskiConvolution(in=64, out=64, kernel_size=[3, 3, 3], stride=[1, 1, 1], dilation=[1, 1, 1])
-      (norm2): MinkowskiBatchNorm(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      (relu): MinkowskiReLU()
-      (downsample): Sequential(
-        (0): MinkowskiConvolution(in=32, out=64, kernel_size=[1, 1, 1], stride=[1, 1, 1], dilation=[1, 1, 1])
-        (1): MinkowskiBatchNorm(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      )
-    )
-    (1): BasicBlock(
-      (conv1): MinkowskiConvolution(in=64, out=64, kernel_size=[3, 3, 3], stride=[1, 1, 1], dilation=[1, 1, 1])
-      (norm1): MinkowskiBatchNorm(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      (conv2): MinkowskiConvolution(in=64, out=64, kernel_size=[3, 3, 3], stride=[1, 1, 1], dilation=[1, 1, 1])
-      (norm2): MinkowskiBatchNorm(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      (relu): MinkowskiReLU()
-    )
-  )
-  (conv3p4s2): MinkowskiConvolution(in=64, out=64, kernel_size=[2, 2, 2], stride=[2, 2, 2], dilation=[1, 1, 1])
-  (bn3): MinkowskiBatchNorm(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-  (block3): Sequential(
-    (0): BasicBlock(
-      (conv1): MinkowskiConvolution(in=64, out=128, kernel_size=[3, 3, 3], stride=[1, 1, 1], dilation=[1, 1, 1])
-      (norm1): MinkowskiBatchNorm(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      (conv2): MinkowskiConvolution(in=128, out=128, kernel_size=[3, 3, 3], stride=[1, 1, 1], dilation=[1, 1, 1])
-      (norm2): MinkowskiBatchNorm(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      (relu): MinkowskiReLU()
-      (downsample): Sequential(
-        (0): MinkowskiConvolution(in=64, out=128, kernel_size=[1, 1, 1], stride=[1, 1, 1], dilation=[1, 1, 1])
-        (1): MinkowskiBatchNorm(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      )
-    )
-    (1): BasicBlock(
-      (conv1): MinkowskiConvolution(in=128, out=128, kernel_size=[3, 3, 3], stride=[1, 1, 1], dilation=[1, 1, 1])
-      (norm1): MinkowskiBatchNorm(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      (conv2): MinkowskiConvolution(in=128, out=128, kernel_size=[3, 3, 3], stride=[1, 1, 1], dilation=[1, 1, 1])
-      (norm2): MinkowskiBatchNorm(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      (relu): MinkowskiReLU()
-    )
-  )
-  (conv4p8s2): MinkowskiConvolution(in=128, out=128, kernel_size=[2, 2, 2], stride=[2, 2, 2], dilation=[1, 1, 1])
-  (bn4): MinkowskiBatchNorm(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-  (block4): Sequential(
-    (0): BasicBlock(
-      (conv1): MinkowskiConvolution(in=128, out=256, kernel_size=[3, 3, 3], stride=[1, 1, 1], dilation=[1, 1, 1])
-      (norm1): MinkowskiBatchNorm(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      (conv2): MinkowskiConvolution(in=256, out=256, kernel_size=[3, 3, 3], stride=[1, 1, 1], dilation=[1, 1, 1])
-      (norm2): MinkowskiBatchNorm(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      (relu): MinkowskiReLU()
-      (downsample): Sequential(
-        (0): MinkowskiConvolution(in=128, out=256, kernel_size=[1, 1, 1], stride=[1, 1, 1], dilation=[1, 1, 1])
-        (1): MinkowskiBatchNorm(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      )
-    )
-    (1): BasicBlock(
-      (conv1): MinkowskiConvolution(in=256, out=256, kernel_size=[3, 3, 3], stride=[1, 1, 1], dilation=[1, 1, 1])
-      (norm1): MinkowskiBatchNorm(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      (conv2): MinkowskiConvolution(in=256, out=256, kernel_size=[3, 3, 3], stride=[1, 1, 1], dilation=[1, 1, 1])
-      (norm2): MinkowskiBatchNorm(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      (relu): MinkowskiReLU()
-    )
-  )
-  (convtr4p16s2): MinkowskiConvolutionTranspose(in=256, out=128, kernel_size=[2, 2, 2], stride=[2, 2, 2], dilation=[1, 1, 1])
-  (bntr4): MinkowskiBatchNorm(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-  (block5): Sequential(
-    (0): BasicBlock(
-      (conv1): MinkowskiConvolution(in=256, out=128, kernel_size=[3, 3, 3], stride=[1, 1, 1], dilation=[1, 1, 1])
-      (norm1): MinkowskiBatchNorm(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      (conv2): MinkowskiConvolution(in=128, out=128, kernel_size=[3, 3, 3], stride=[1, 1, 1], dilation=[1, 1, 1])
-      (norm2): MinkowskiBatchNorm(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      (relu): MinkowskiReLU()
-      (downsample): Sequential(
-        (0): MinkowskiConvolution(in=256, out=128, kernel_size=[1, 1, 1], stride=[1, 1, 1], dilation=[1, 1, 1])
-        (1): MinkowskiBatchNorm(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      )
-    )
-    (1): BasicBlock(
-      (conv1): MinkowskiConvolution(in=128, out=128, kernel_size=[3, 3, 3], stride=[1, 1, 1], dilation=[1, 1, 1])
-      (norm1): MinkowskiBatchNorm(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      (conv2): MinkowskiConvolution(in=128, out=128, kernel_size=[3, 3, 3], stride=[1, 1, 1], dilation=[1, 1, 1])
-      (norm2): MinkowskiBatchNorm(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      (relu): MinkowskiReLU()
-    )
-  )
-  (convtr5p8s2): MinkowskiConvolutionTranspose(in=128, out=128, kernel_size=[2, 2, 2], stride=[2, 2, 2], dilation=[1, 1, 1])
-  (bntr5): MinkowskiBatchNorm(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-  (block6): Sequential(
-    (0): BasicBlock(
-      (conv1): MinkowskiConvolution(in=192, out=128, kernel_size=[3, 3, 3], stride=[1, 1, 1], dilation=[1, 1, 1])
-      (norm1): MinkowskiBatchNorm(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      (conv2): MinkowskiConvolution(in=128, out=128, kernel_size=[3, 3, 3], stride=[1, 1, 1], dilation=[1, 1, 1])
-      (norm2): MinkowskiBatchNorm(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      (relu): MinkowskiReLU()
-      (downsample): Sequential(
-        (0): MinkowskiConvolution(in=192, out=128, kernel_size=[1, 1, 1], stride=[1, 1, 1], dilation=[1, 1, 1])
-        (1): MinkowskiBatchNorm(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      )
-    )
-    (1): BasicBlock(
-      (conv1): MinkowskiConvolution(in=128, out=128, kernel_size=[3, 3, 3], stride=[1, 1, 1], dilation=[1, 1, 1])
-      (norm1): MinkowskiBatchNorm(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      (conv2): MinkowskiConvolution(in=128, out=128, kernel_size=[3, 3, 3], stride=[1, 1, 1], dilation=[1, 1, 1])
-      (norm2): MinkowskiBatchNorm(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      (relu): MinkowskiReLU()
-    )
-  )
-  (convtr6p4s2): MinkowskiConvolutionTranspose(in=128, out=96, kernel_size=[2, 2, 2], stride=[2, 2, 2], dilation=[1, 1, 1])
-  (bntr6): MinkowskiBatchNorm(96, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-  (block7): Sequential(
-    (0): BasicBlock(
-      (conv1): MinkowskiConvolution(in=128, out=96, kernel_size=[3, 3, 3], stride=[1, 1, 1], dilation=[1, 1, 1])
-      (norm1): MinkowskiBatchNorm(96, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      (conv2): MinkowskiConvolution(in=96, out=96, kernel_size=[3, 3, 3], stride=[1, 1, 1], dilation=[1, 1, 1])
-      (norm2): MinkowskiBatchNorm(96, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      (relu): MinkowskiReLU()
-      (downsample): Sequential(
-        (0): MinkowskiConvolution(in=128, out=96, kernel_size=[1, 1, 1], stride=[1, 1, 1], dilation=[1, 1, 1])
-        (1): MinkowskiBatchNorm(96, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      )
-    )
-    (1): BasicBlock(
-      (conv1): MinkowskiConvolution(in=96, out=96, kernel_size=[3, 3, 3], stride=[1, 1, 1], dilation=[1, 1, 1])
-      (norm1): MinkowskiBatchNorm(96, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      (conv2): MinkowskiConvolution(in=96, out=96, kernel_size=[3, 3, 3], stride=[1, 1, 1], dilation=[1, 1, 1])
-      (norm2): MinkowskiBatchNorm(96, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      (relu): MinkowskiReLU()
-    )
-  )
-  (convtr7p2s2): MinkowskiConvolutionTranspose(in=96, out=96, kernel_size=[2, 2, 2], stride=[2, 2, 2], dilation=[1, 1, 1])
-  (bntr7): MinkowskiBatchNorm(96, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-  (block8): Sequential(
-    (0): BasicBlock(
-      (conv1): MinkowskiConvolution(in=128, out=96, kernel_size=[3, 3, 3], stride=[1, 1, 1], dilation=[1, 1, 1])
-      (norm1): MinkowskiBatchNorm(96, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      (conv2): MinkowskiConvolution(in=96, out=96, kernel_size=[3, 3, 3], stride=[1, 1, 1], dilation=[1, 1, 1])
-      (norm2): MinkowskiBatchNorm(96, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      (relu): MinkowskiReLU()
-      (downsample): Sequential(
-        (0): MinkowskiConvolution(in=128, out=96, kernel_size=[1, 1, 1], stride=[1, 1, 1], dilation=[1, 1, 1])
-        (1): MinkowskiBatchNorm(96, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      )
-    )
-    (1): BasicBlock(
-      (conv1): MinkowskiConvolution(in=96, out=96, kernel_size=[3, 3, 3], stride=[1, 1, 1], dilation=[1, 1, 1])
-      (norm1): MinkowskiBatchNorm(96, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      (conv2): MinkowskiConvolution(in=96, out=96, kernel_size=[3, 3, 3], stride=[1, 1, 1], dilation=[1, 1, 1])
-      (norm2): MinkowskiBatchNorm(96, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      (relu): MinkowskiReLU()
-    )
-  )
-  (final): MinkowskiConvolution(in=96, out=20, kernel_size=[1, 1, 1], stride=[1, 1, 1], dilation=[1, 1, 1])
-  (relu): MinkowskiReLU()
-)
-[2025-10-19 14:28:30,867 INFO test.py line 142 15227] => loading checkpoint 'Exp/scannet/iccv_mink18_interlace/model/model_best.pth.tar'
-[2025-10-19 14:28:30,948 INFO test.py line 157 15227] => loaded checkpoint 'Exp/scannet/iccv_mink18_interlace/model/model_best.pth.tar' (epoch 92)
-[*] /home/zbq/data/ScanNet (val) loading done (312)! 
-  0%|          | 0/39 [00:00<?, ?it/s]  3%|▎         | 1/39 [00:01<00:43,  1.14s/it]  5%|▌         | 2/39 [00:02<00:41,  1.13s/it]  8%|▊         | 3/39 [00:02<00:32,  1.10it/s] 10%|█         | 4/39 [00:03<00:25,  1.38it/s] 13%|█▎        | 5/39 [00:03<00:22,  1.53it/s] 15%|█▌        | 6/39 [00:04<00:19,  1.70it/s] 18%|█▊        | 7/39 [00:04<00:16,  2.00it/s] 21%|██        | 8/39 [00:05<00:17,  1.74it/s] 23%|██▎       | 9/39 [00:06<00:23,  1.28it/s] 26%|██▌       | 10/39 [00:07<00:27,  1.05it/s] 28%|██▊       | 11/39 [00:08<00:22,  1.22it/s] 31%|███       | 12/39 [00:09<00:22,  1.19it/s] 33%|███▎      | 13/39 [00:10<00:22,  1.13it/s] 36%|███▌      | 14/39 [00:10<00:19,  1.28it/s] 38%|███▊      | 15/39 [00:11<00:17,  1.39it/s] 41%|████      | 16/39 [00:11<00:14,  1.53it/s] 44%|████▎     | 17/39 [00:12<00:13,  1.65it/s] 46%|████▌     | 18/39 [00:12<00:11,  1.80it/s] 49%|████▊     | 19/39 [00:13<00:11,  1.73it/s] 51%|█████▏    | 20/39 [00:14<00:11,  1.69it/s] 54%|█████▍    | 21/39 [00:14<00:11,  1.58it/s] 56%|█████▋    | 22/39 [00:15<00:11,  1.50it/s] 59%|█████▉    | 23/39 [00:16<00:09,  1.68it/s] 62%|██████▏   | 24/39 [00:16<00:09,  1.66it/s] 64%|██████▍   | 25/39 [00:17<00:08,  1.62it/s] 67%|██████▋   | 26/39 [00:17<00:07,  1.69it/s] 69%|██████▉   | 27/39 [00:18<00:07,  1.57it/s] 72%|███████▏  | 28/39 [00:19<00:06,  1.69it/s] 74%|███████▍  | 29/39 [00:19<00:06,  1.61it/s] 77%|███████▋  | 30/39 [00:20<00:06,  1.35it/s] 79%|███████▉  | 31/39 [00:21<00:06,  1.20it/s] 82%|████████▏ | 32/39 [00:22<00:05,  1.27it/s] 85%|████████▍ | 33/39 [00:23<00:04,  1.38it/s] 87%|████████▋ | 34/39 [00:23<00:03,  1.45it/s] 90%|████████▉ | 35/39 [00:24<00:03,  1.33it/s] 92%|█████████▏| 36/39 [00:24<00:01,  1.57it/s] 95%|█████████▍| 37/39 [00:25<00:01,  1.41it/s] 97%|█████████▋| 38/39 [00:26<00:00,  1.49it/s]100%|██████████| 39/39 [00:26<00:00,  1.72it/s]100%|██████████| 39/39 [00:26<00:00,  1.45it/s]
-Prediction range: [0, 19]
-Ground truth range: [0, 255]
-Found 5279651 invalid ground truths: [ 20  21  22  23  24  25  26  27  28  29  30  31  32  33  34  35  36  37
-  38  39  40  41  42  43  44  45  46  47  48  49  50  51  52  53  54  55
-  56  57  58  59  60  61  62  63  64  65  66  67  68  69  70  71  72  73
-  74  75  76  77  78  79  80  81  82  83  84  85  86  87  88  89  90  91
-  92  93  94  95  96  97  98  99 100 101 102]
-Traceback (most recent call last):
-  File "Exp/scannet/iccv_mink18_interlace/test.py", line 357, in <module>
-    main()
-  File "Exp/scannet/iccv_mink18_interlace/test.py", line 109, in main
-    main_worker(args.test_gpu, args.ngpus_per_node, args)
-  File "Exp/scannet/iccv_mink18_interlace/test.py", line 185, in main_worker
-    validate(model, val_loader)
-  File "Exp/scannet/iccv_mink18_interlace/test.py", line 208, in validate
-    current_iou = iou.evaluate(pred.max(1)[1].numpy(), gt.numpy())
-  File "/home/zbq/mit/second_stage_model/metrics/iou.py", line 54, in evaluate
-    confusion = confusion_matrix(pred_ids, gt_ids)
-  File "/home/zbq/mit/second_stage_model/metrics/iou.py", line 34, in confusion_matrix
-    return np.bincount(pred_ids[idxs] * 20 + gt_ids[idxs], minlength=400).reshape((20, 20)).astype(np.ulonglong)
-ValueError: cannot reshape array of size 483 into shape (20,20)
