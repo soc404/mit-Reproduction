@@ -71,7 +71,9 @@ class LinkCreator(object):
 
 
 class ScanNetCross(ScanNet3D):
-    VIEW_NUM = 3
+    #VIEW_NUM = 3
+    # 数据集限制，暂时改为2
+    VIEW_NUM = 2
     IMG_DIM = (320, 240)
 
     def __init__(self, dataPathPrefix='Data', voxelSize=0.05,

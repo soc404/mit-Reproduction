@@ -1,0 +1,3 @@
+模型训练的预训练权重位置
+
+wget -P ./initmodel/ https://download.pytorch.org/models/resnet50-19c8e357.pth

@@ -1,2 +1,15 @@
 second_stage_model/Exp/scannet/iccv_mink18_interlace/result/
 second_stage_model/Exp/scannet/iccv_mink18_interlace/model/
+second_stage_model/Exp/scannet/iccv_mink18_interlace/*.log
+second_stage_model/Exp/scannet/mytrain/result/
+second_stage_model/Exp/scannet/mytrain/model/
+second_stage_model/Exp/scannet/mytrain/*.log
+
+*.npy
+
+second_stage_model/initmodel/*.pth
+
+events.out.tfevents.*
+
+*.pth.tar
+*.log

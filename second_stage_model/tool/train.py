@@ -336,6 +336,8 @@ def train(train_loader, model, criterion, optimizer, epoch):
     intersection_meter = AverageMeter()
     union_meter = AverageMeter()
     target_meter = AverageMeter()
+    reserved_max=0.0
+    reserved_max_cleaned=0.0
 
     model.train()
     end = time.time()
@@ -385,6 +387,25 @@ def train(train_loader, model, criterion, optimizer, epoch):
         t_h, t_m = divmod(t_m, 60)
         remain_time = '{:02d}:{:02d}:{:02d}'.format(int(t_h), int(t_m), int(t_s))
 
+        # MinkowskiEngine内存碎片化导致out of memory 解决方案
+        if torch.cuda.is_available():
+            allocated = torch.cuda.memory_allocated() / 1024**3
+            reserved = torch.cuda.memory_reserved() / 1024**3
+            memory_info = f'{allocated:.2f}GB/{reserved:.2f}GB'
+            torch.cuda.empty_cache()
+            allocated_cleaned = torch.cuda.memory_allocated() / 1024**3
+            reserved_cleaned = torch.cuda.memory_reserved() / 1024**3
+            memory_info_cleaned = f'{allocated_cleaned:.2f}/{reserved_cleaned:.2f}GB'
+            
+            if reserved>reserved_max:
+                reserved_max=reserved
+                reserved_max_cleaned=reserved_cleaned
+
+            if (i + 1) % args.print_freq == 0 and main_process():
+                #logger.debug(f"cache clearance at iteration {i + 1},{memory_info} -> {memory_info_cleaned}")
+                logger.info(f"reserved_Max:{reserved_max:.2f}GB -> {reserved_max_cleaned:.2f}GB")
+                reserved_max=0.0
+
         if (i + 1) % args.print_freq == 0 and main_process():
             logger.info('Epoch: [{}/{}][{}/{}] '
                         'Data {data_time.val:.3f} ({data_time.avg:.3f}) '
@@ -396,12 +417,9 @@ def train(train_loader, model, criterion, optimizer, epoch):
                                                           remain_time=remain_time,
                                                           loss_meter=loss_meter,
                                                           accuracy=accuracy))
-        if main_process():
-            writer.add_scalar('loss_train_batch', loss_meter.val, current_iter)
-            writer.add_scalar('mIoU_train_batch', np.mean(intersection / (union + 1e-10)), current_iter)
-            writer.add_scalar('mAcc_train_batch', np.mean(intersection / (target + 1e-10)), current_iter)
-            writer.add_scalar('allAcc_train_batch', accuracy, current_iter)
-            writer.add_scalar('learning_rate', current_lr, current_iter)
+    # 最终内存清理
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
 
     iou_class = intersection_meter.sum / (union_meter.sum + 1e-10)
     accuracy_class = intersection_meter.sum / (target_meter.sum + 1e-10)
@@ -446,6 +464,9 @@ def validate(val_loader, model, criterion):
             intersection_meter.update(intersection), union_meter.update(union), target_meter.update(target)
 
             loss_meter.update(loss.item(), args.batch_size)
+            #内存清理
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
 
     iou_class = intersection_meter.sum / (union_meter.sum + 1e-10)
 
@@ -483,7 +504,9 @@ def train_cross(train_loader, model, criterion, optimizer, epoch):
             # For some networks, making the network invariant to even, odd coords is important
             coords[:, 1:4] += (torch.rand(3) * 100).type_as(coords)
 
-            sinput = SparseTensor(feat.cuda(non_blocking=True), coords)
+            #sinput = SparseTensor(feat.cuda(non_blocking=True), coords)
+            # AssertionError: Features and coordinates must have the same backend. 修改为
+            sinput = SparseTensor(feat.cuda(non_blocking=True), coords.cuda(non_blocking=True))
             color, link = color.cuda(non_blocking=True), link.cuda(non_blocking=True)
             label_3d, label_2d = label_3d.cuda(non_blocking=True), label_2d.cuda(non_blocking=True)
 

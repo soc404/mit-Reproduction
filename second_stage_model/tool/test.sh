@@ -63,12 +63,14 @@ rm -rf /dev/shm/wbhu*
 # 测试最佳性能的模型（实际执行的部分）
 # =============================================================================
 # 记录测试开始信息和系统状态
-echo $OMP_NUM_THREADS | tee -a ${"OMP_NUM_THREADS:"exp_dir}/test_last-$now.log  # 记录线程数
+echo $OMP_NUM_THREADS | tee -a ${exp_dir}/test_best-$now.log  # 记录线程数
 nvidia-smi | tee -a ${exp_dir}/test_best-$now.log             # 记录GPU状态
 which pip | tee -a ${exp_dir}/test_best-$now.log              # 记录pip路径
 
-$PYTHON -u ${exp_dir}/${TEST_CODE} \       # 使用无缓冲模式运行Python测试代码
-  --config=${config} \                     # 指定配置文件路径
-  save_folder ${result_dir}/best \         # 指定结果保存到best目录
-  model_path ${model_dir}/model_best.pth.tar \  # 指定最佳性能的模型路径
-  2>&1 | tee -a ${exp_dir}/test_best-$now.log  # 同时输出到屏幕和日志文件
+# 不要将注释写到\后面，否则会导致参数解析错误
+# 使用无缓冲模式运行Python测试代码，指定配置文件路径，指定结果保存到best目录，指定最佳性能的模型路径，同时输出到屏幕和日志文件
+  $PYTHON -u ${exp_dir}/${TEST_CODE} \
+  --config=${config} \
+  save_folder ${result_dir}/best \
+  model_path ${model_dir}/model_best.pth.tar \
+  2>&1 | tee -a ${exp_dir}/test_best-$now.log

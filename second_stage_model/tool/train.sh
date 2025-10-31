@@ -50,14 +50,22 @@ echo $OMP_NUM_THREADS | tee -a ${exp_dir}/train-$now.log  # 记录线程数到�
 nvidia-smi | tee -a ${exp_dir}/train-$now.log             # 记录GPU状态到训练日志
 which pip | tee -a ${exp_dir}/train-$now.log              # 记录pip路径到训练日志
 
+# 在 train.sh 的 Python 命令前添加这些行
+echo "Debug: config parameter = ${config}" | tee -a ${exp_dir}/train-$now.log
+echo "Debug: exp_dir = ${exp_dir}" | tee -a ${exp_dir}/train-$now.log
+
 # =============================================================================
 # 执行模型训练
 # =============================================================================
-$PYTHON -u ${exp_dir}/${TRAIN_CODE} \  # 使用无缓冲模式运行Python训练代码
-  --config=${config} \                 # 指定配置文件路径
-  save_path ${exp_dir} \               # 指定模型和结果的保存路径
-  2>&1 | tee -a ${exp_dir}/train-$now.log  # 同时输出到屏幕和训练日志文件
+# 使用无缓冲模式运行Python训练代码
+# 指定配置文件路径
+# 指定模型和结果的保存路径
+$PYTHON -u ${exp_dir}/${TRAIN_CODE} \
+  --config=${config} \
+  save_path ${exp_dir} \
+  2>&1 | tee -a ${exp_dir}/train-$now.log
 
+if false; then
 # =============================================================================
 # 训练完成后进行测试
 # =============================================================================
@@ -69,17 +77,26 @@ now=$(date +"%Y%m%d_%H%M%S")
 # =============================================================================
 # 测试最后一次保存的模型
 # =============================================================================
-$PYTHON -u ${exp_dir}/${TEST_CODE} \       # 使用无缓冲模式运行Python测试代码
-  --config=${config} \                     # 指定配置文件路径
-  save_folder ${result_dir}/last \         # 指定结果保存到last目录
-  model_path ${model_dir}/model_last.pth.tar \  # 指定最后一次训练的模型路径
-  2>&1 | tee -a ${exp_dir}/test_last-$now.log  # 同时输出到屏幕和测试日志文件
+# 使用无缓冲模式运行Python测试代码
+# 指定配置文件路径
+# 指定结果保存到last目录
+# 指定最后一次训练的模型路径
+$PYTHON -u ${exp_dir}/${TEST_CODE} \
+  --config=${config} \
+  save_folder ${result_dir}/last \
+  model_path ${model_dir}/model_last.pth.tar \
+  2>&1 | tee -a ${exp_dir}/test_last-$now.log
 
 # =============================================================================
 # 测试最佳性能的模型
 # =============================================================================
-$PYTHON -u ${exp_dir}/${TEST_CODE} \       # 使用无缓冲模式运行Python测试代码
-  --config=${config} \                     # 指定配置文件路径
-  save_folder ${result_dir}/best \         # 指定结果保存到best目录
-  model_path ${model_dir}/model_best.pth.tar \  # 指定最佳性能的模型路径
-  2>&1 | tee -a ${exp_dir}/test_best-$now.log  # 同时输出到屏幕和测试日志文件
+# 使用无缓冲模式运行Python测试代码
+# 指定配置文件路径
+# 指定结果保存到best目录
+# 指定最佳性能的模型路径
+$PYTHON -u ${exp_dir}/${TEST_CODE} \
+  --config=${config} \
+  save_folder ${result_dir}/best \
+  model_path ${model_dir}/model_best.pth.tar \
+  2>&1 | tee -a ${exp_dir}/test_best-$now.log
+  fi
